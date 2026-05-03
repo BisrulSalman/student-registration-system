@@ -1,0 +1,19 @@
+#!/bin/sh
+# Maven Wrapper Script — downloads Maven automatically if not installed
+
+set -e
+
+MAVEN_VERSION="3.9.6"
+MAVEN_DIST="apache-maven-$MAVEN_VERSION"
+MAVEN_URL="https://downloads.apache.org/maven/maven-3/$MAVEN_VERSION/binaries/$MAVEN_DIST-bin.zip"
+WRAPPER_DIR="$HOME/.m2/wrapper/dists/$MAVEN_DIST"
+MVN_CMD="$WRAPPER_DIR/bin/mvn"
+
+if [ ! -f "$MVN_CMD" ]; then
+  echo "Downloading Maven $MAVEN_VERSION..."
+  mkdir -p "$WRAPPER_DIR"
+  curl -fsSL "$MAVEN_URL" -o "/tmp/$MAVEN_DIST.zip"
+  unzip -q "/tmp/$MAVEN_DIST.zip" -d "$HOME/.m2/wrapper/dists/"
+fi
+
+exec "$MVN_CMD" "$@"
